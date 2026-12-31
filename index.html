@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#174c43">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<title>Carnet de voyage</title>
+</head>
+<body>
+<header><div><p class="eyebrow">MES VOYAGES</p><h1>Carnet de voyage</h1></div><span id="syncBadge" class="pill">Hors ligne prêt</span></header>
+<main>
+<section class="panel">
+ <div class="section-head"><h2>Voyage actif</h2><button id="newTripBtn" class="secondary">＋ Nouveau</button></div>
+ <select id="tripSelect" aria-label="Voyage actif"></select>
+ <div class="trip-meta" id="tripMeta"></div>
+</section>
+<section class="panel">
+ <h2 id="formTitle">Nouvelle dépense</h2>
+ <form id="expenseForm">
+  <input type="hidden" id="expenseId">
+  <div class="fields">
+   <label>Date<input id="date" type="date" required></label>
+   <label>Auteur<select id="author"><option>David</option><option>Sarah</option><option>Compte-joint</option></select></label>
+   <label>Devise<select id="currency"></select></label>
+   <label>Montant<input id="amount" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="0,00" required></label>
+   <label>Mode de paiement<select id="payment"><option>Carte</option><option>Espèces</option></select></label>
+   <label>Objet<select id="category"><option>Hébergement</option><option>Restaurant</option><option>Transport</option><option>Courses alimentaires</option><option>Visites et activités</option><option>Shopping</option><option>Divers</option></select></label>
+   <label class="wide">Détail<textarea id="detail" rows="2" placeholder="Précisions (facultatif)"></textarea></label>
+  </div>
+  <div class="actions"><button type="submit" id="saveBtn">Enregistrer la dépense</button><button type="button" id="cancelEdit" class="secondary hidden">Annuler</button></div>
+ </form>
+</section>
+<section class="stats">
+ <article><span>Total estimé en EUR</span><strong id="totalEur">0,00 €</strong></article>
+ <article><span>Dépenses</span><strong id="count">0</strong></article>
+ <article><span>Carte</span><strong id="cardTotal">0,00 €</strong></article>
+ <article><span>Espèces</span><strong id="cashTotal">0,00 €</strong></article>
+</section>
+<section class="panel">
+ <div class="section-head"><h2>Dépenses</h2><button id="exportCsv" class="secondary">Exporter CSV</button></div>
+ <div id="expenseList" class="expense-list"><p class="muted">Aucune dépense pour ce voyage.</p></div>
+</section>
+<section class="panel">
+ <h2>Sauvegarde et données</h2>
+ <p class="muted">Les données sont conservées sur ce téléphone. Exportez régulièrement une sauvegarde JSON dans OneDrive pour pouvoir les restaurer en cas de perte du téléphone.</p>
+ <div class="actions wrap">
+  <button id="backupBtn">Télécharger sauvegarde JSON</button>
+  <label class="file-button secondary">Restaurer une sauvegarde<input id="restoreFile" type="file" accept="application/json,.json" hidden></label>
+ </div>
+ <p class="muted small" id="backupStatus">Sauvegarde manuelle disponible. La synchronisation OneDrive automatique n'est pas encore configurée.</p>
+</section>
+</main>
+<dialog id="tripDialog">
+<form method="dialog" id="tripForm">
+ <h2>Nouveau voyage</h2>
+ <label>Nom du voyage<input id="tripName" required placeholder="Ex. Maroc 2027"></label>
+ <div class="fields">
+  <label>Début<input id="tripStart" type="date"></label>
+  <label>Fin<input id="tripEnd" type="date"></label>
+  <label>Devise locale (code)<input id="localCurrency" maxlength="3" value="MAD" required placeholder="MAD"></label>
+  <label>1 unité locale vaut combien d'euros ?<input id="rate" type="number" min="0.000001" step="any" value="0.10" required></label>
+ </div>
+ <p class="muted small">Exemple : si 1 MAD = 0,10 EUR, saisir 0,10. Le taux est enregistré avec chaque dépense.</p>
+ <div class="actions"><button value="cancel" class="secondary">Annuler</button><button id="createTrip" value="default">Créer le voyage</button></div>
+</form>
+</dialog>
+<footer>Fonctionne hors ligne après installation et premier chargement.</footer>
+<script src="app.js"></script>
+</body></html>
